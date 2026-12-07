@@ -225,26 +225,15 @@
           <div id="reportBreakdownList" class="space-y-3"></div>
         </div>
 
-        <!-- Account & Database Card -->
-        <div class="bg-white rounded-3xl p-4 border border-stone-200/80 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-xs font-semibold text-stone-700">Akun & Sinkronisasi Database</p>
-              <p id="reportSyncDesc" class="text-[11px] text-stone-500">Tersimpan di browser ini (Mode Lokal)</p>
-            </div>
-            <button id="openCloudFromReportBtn" type="button" class="text-xs font-semibold text-[#3D6B52] bg-[#E8F2EC] hover:bg-[#DAE9E0] px-3 py-2 rounded-xl transition">
-              Atur Cloud
-            </button>
+        <!-- Data Management Card -->
+        <div class="bg-white rounded-3xl p-4 border border-stone-200/80 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-stone-700">Data Contoh & Reset</p>
+            <p id="reportSyncDesc" class="text-[11px] text-stone-500">Data tersimpan otomatis</p>
           </div>
-          <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-semibold text-stone-700">Data Contoh & Reset</p>
-              <p class="text-[11px] text-stone-500">Kembalikan catatan ke contoh awal</p>
-            </div>
-            <button id="resetDemoBtn" type="button" class="text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-2 rounded-xl transition">
-              Reset Contoh
-            </button>
-          </div>
+          <button id="resetDemoBtn" type="button" class="text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-2 rounded-xl transition">
+            Reset Contoh
+          </button>
         </div>
       </section>
 
@@ -397,11 +386,6 @@
           <span id="profileModeBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Lokal</span>
         </div>
 
-        <button id="openCloudSetupBtn" type="button" class="w-full py-3 rounded-2xl bg-white border border-stone-200 hover:bg-stone-50 text-stone-700 font-semibold text-sm flex items-center justify-center gap-2 transition">
-          <i data-lucide="database" class="w-4 h-4 text-[#3D6B52]"></i>
-          <span>Pengaturan Database Supabase</span>
-        </button>
-
         <button id="logoutBtn" type="button" class="w-full py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-sm flex items-center justify-center gap-2 transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
           <span>Keluar dari Akun</span>
@@ -434,81 +418,11 @@
           </button>
         </form>
 
-        <div class="pt-2 border-t border-stone-200/70 flex items-center justify-between gap-2">
+        <div class="pt-2 border-t border-stone-200/70 text-center">
           <button id="guestModeBtn" type="button" class="text-xs font-semibold text-stone-500 hover:text-stone-700 underline">
-            Lanjut Mode Tamu
-          </button>
-          <button id="openCloudFromAuthBtn" type="button" class="text-xs font-semibold text-[#3D6B52] hover:underline flex items-center gap-1">
-            <i data-lucide="database" class="w-3.5 h-3.5"></i>
-            <span>Hubungkan Supabase</span>
+            Lanjut Tanpa Akun (Mode Tamu)
           </button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: PENGATURAN DATABASE SUPABASE ==================== -->
-  <div id="cloudModal" class="fixed inset-0 z-50 hidden bg-stone-900/45 backdrop-blur-xs flex items-end sm:items-center justify-center">
-    <div class="bg-[#FAF8F5] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl sheet-animate max-h-[92dvh] overflow-y-auto space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-bold text-stone-800">Database Cloud (Supabase)</h3>
-          <p class="text-xs text-stone-500">Sinkronkan data antar HP & laptop secara gratis</p>
-        </div>
-        <button id="closeCloudModalBtn" type="button" aria-label="Tutup" class="w-9 h-9 rounded-full bg-stone-200/70 hover:bg-stone-200 flex items-center justify-center text-stone-600">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form id="cloudForm" class="space-y-3">
-        <div>
-          <label for="supabaseUrlInput" class="block text-xs font-semibold text-stone-600 mb-1">Supabase Project URL</label>
-          <input id="supabaseUrlInput" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full bg-white border border-stone-200 rounded-2xl px-3.5 py-2.5 text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-600/30" />
-        </div>
-        <div>
-          <label for="supabaseKeyInput" class="block text-xs font-semibold text-stone-600 mb-1">Supabase Anon Public Key</label>
-          <input id="supabaseKeyInput" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full bg-white border border-stone-200 rounded-2xl px-3.5 py-2.5 text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-600/30" />
-        </div>
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button id="disconnectCloudBtn" type="button" class="py-3 rounded-2xl bg-stone-200/80 hover:bg-stone-200 text-stone-700 font-semibold text-xs transition">
-            Pakai Mode Lokal
-          </button>
-          <button type="submit" class="py-3 rounded-2xl bg-[#3D6B52] hover:bg-[#325944] text-white font-bold text-xs shadow-md transition">
-            Simpan & Hubungkan
-          </button>
-        </div>
-      </form>
-
-      <div class="bg-white rounded-2xl p-3.5 border border-stone-200 space-y-2">
-        <div class="flex items-center justify-between">
-          <p class="text-xs font-bold text-stone-700">SQL Tabel Supabase (Jalankan 1x)</p>
-          <button id="copySqlBtn" type="button" class="text-[11px] font-semibold text-[#3D6B52] bg-[#E8F2EC] hover:bg-[#DAE9E0] px-2.5 py-1 rounded-lg transition">
-            Salin SQL
-          </button>
-        </div>
-        <pre id="supabaseSqlSnippet" class="text-[10px] leading-relaxed bg-stone-900 text-emerald-200 p-3 rounded-xl overflow-x-auto font-mono">create table if not exists transactions (
-  id text primary key,
-  user_id uuid references auth.users not null,
-  type text not null,
-  category text not null,
-  amount bigint not null,
-  note text,
-  date text not null,
-  created_at timestamptz default now()
-);
-alter table transactions enable row level security;
-create policy "User kelola transaksi sendiri" on transactions
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
-
-create table if not exists budgets (
-  user_id uuid references auth.users not null,
-  category text not null,
-  amount bigint not null,
-  primary key (user_id, category)
-);
-alter table budgets enable row level security;
-create policy "User kelola anggaran sendiri" on budgets
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);</pre>
       </div>
     </div>
   </div>
@@ -521,7 +435,6 @@ create policy "User kelola anggaran sendiri" on budgets
   <script>
     (function () {
       const STORAGE_KEY = 'dompet_bunda_v1';
-      const CLOUD_CFG_KEY = 'dompet_bunda_supabase_cfg';
       const LOCAL_USERS_KEY = 'dompet_bunda_local_users';
 
       // Isi URL & Anon Key di sini jika ingin langsung aktif saat deploy ke Vercel:
@@ -601,17 +514,10 @@ create policy "User kelola anggaran sendiri" on budgets
       }
 
       function loadCloudConfig() {
-        try {
-          const raw = localStorage.getItem(CLOUD_CFG_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.url && parsed.anonKey) {
-              state.cloudConfig = { url: parsed.url.trim(), anonKey: parsed.anonKey.trim() };
-              return;
-            }
-          }
-        } catch (e) {}
-        state.cloudConfig = { ...DEFAULT_SUPABASE_CONFIG };
+        state.cloudConfig = {
+          url: (DEFAULT_SUPABASE_CONFIG.url || '').trim(),
+          anonKey: (DEFAULT_SUPABASE_CONFIG.anonKey || '').trim()
+        };
       }
 
       function initSupabaseClient() {
@@ -738,7 +644,7 @@ create policy "User kelola anggaran sendiri" on budgets
           syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#FAF8F5] absolute -bottom-0.5 -right-0.5';
           syncLabel.textContent = 'Cloud Aktif';
           syncLabel.className = 'text-emerald-700 font-semibold';
-          reportDesc.textContent = `Tersinkron ke Supabase (${state.user.email})`;
+          reportDesc.textContent = `Tersinkron ke akun ${state.user.email}`;
         } else {
           syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-[#FAF8F5] absolute -bottom-0.5 -right-0.5';
           syncLabel.textContent = 'Lokal';
@@ -1337,7 +1243,7 @@ create policy "User kelola anggaran sendiri" on budgets
           document.getElementById('profileEmailText').textContent = state.user.email;
           const badge = document.getElementById('profileModeBadge');
           if (state.isCloudConnected) {
-            badge.textContent = 'Supabase Cloud';
+            badge.textContent = 'Akun Cloud';
             badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
           } else {
             badge.textContent = 'Akun Lokal';
@@ -1362,11 +1268,7 @@ create policy "User kelola anggaran sendiri" on budgets
         document.getElementById('authErrorMsg').classList.add('hidden');
       }
 
-      function openCloudModal() {
-        document.getElementById('supabaseUrlInput').value = state.cloudConfig.url || '';
-        document.getElementById('supabaseKeyInput').value = state.cloudConfig.anonKey || '';
-        document.getElementById('cloudModal').classList.remove('hidden');
-      }
+
 
       function initAuthAndCloudListeners() {
         document.getElementById('openAccountBtn').addEventListener('click', openAuthModal);
@@ -1384,18 +1286,7 @@ create policy "User kelola anggaran sendiri" on budgets
           showToast('Masuk sebagai Mode Tamu');
         });
 
-        document.getElementById('openCloudSetupBtn').addEventListener('click', () => {
-          document.getElementById('authModal').classList.add('hidden');
-          openCloudModal();
-        });
-        document.getElementById('openCloudFromAuthBtn').addEventListener('click', () => {
-          document.getElementById('authModal').classList.add('hidden');
-          openCloudModal();
-        });
-        document.getElementById('openCloudFromReportBtn').addEventListener('click', openCloudModal);
-        document.getElementById('closeCloudModalBtn').addEventListener('click', () => {
-          document.getElementById('cloudModal').classList.add('hidden');
-        });
+
 
         // Auth Form Submit (Supabase if connected, otherwise Local Multi-User Auth)
         document.getElementById('authForm').addEventListener('submit', async (e) => {
@@ -1495,51 +1386,7 @@ create policy "User kelola anggaran sendiri" on budgets
           showToast('Anda telah keluar');
         });
 
-        // Cloud Form Submit
-        document.getElementById('cloudForm').addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const url = document.getElementById('supabaseUrlInput').value.trim();
-          const anonKey = document.getElementById('supabaseKeyInput').value.trim();
-          if (!url || !anonKey) {
-            showToast('Isi URL dan Anon Key Supabase terlebih dahulu');
-            return;
-          }
-          state.cloudConfig = { url, anonKey };
-          try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(state.cloudConfig)); } catch (err) {}
-          initSupabaseClient();
-          document.getElementById('cloudModal').classList.add('hidden');
-          renderAll();
-          showToast('Supabase terhubung! Silakan Masuk / Daftar.');
-          openAuthModal();
-        });
 
-        document.getElementById('disconnectCloudBtn').addEventListener('click', () => {
-          state.cloudConfig = { url: '', anonKey: '' };
-          try { localStorage.removeItem(CLOUD_CFG_KEY); } catch (err) {}
-          initSupabaseClient();
-          document.getElementById('cloudModal').classList.add('hidden');
-          renderAll();
-          showToast('Beralih ke Mode Lokal');
-        });
-
-        // Copy SQL snippet
-        document.getElementById('copySqlBtn').addEventListener('click', async () => {
-          const sql = document.getElementById('supabaseSqlSnippet').textContent;
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(sql);
-              showToast('SQL berhasil disalin!');
-              return;
-            }
-          } catch (e) {}
-          const ta = document.createElement('textarea');
-          ta.value = sql;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('SQL berhasil disalin!');
-        });
       }
 
       // Initialize
